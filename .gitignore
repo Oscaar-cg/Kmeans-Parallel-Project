@@ -1,0 +1,20 @@
+# Compiled binary
+engine.exe
+engine
+
+# Python virtual environment
+.venv/
+
+# Claude AI memory
+.claude/
+
+# IDE config
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Old/temp output files
+mock_output.csv
+final_clusters_output.csv
