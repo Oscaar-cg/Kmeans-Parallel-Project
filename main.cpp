@@ -1,6 +1,7 @@
 #include "GeospatialEngine.h"
 #include <iostream>
-#include <chrono> 
+#include <fstream>
+#include <chrono>
 
 int main() {
     int numClusters = 5;        
@@ -52,7 +53,19 @@ int main() {
 
 
     std::cout << "Writing output for visualization..." << std::endl;
-    exportToCSV(data, "final_clustered_output.csv");
+    exportToCSV(data, "output/final_clustered_output.csv");
+
+    // Write benchmark results so plot_performance.py stays in sync with this run.
+    std::ofstream bench("output/benchmark.txt");
+    if (bench.is_open()) {
+        bench << "cpu_ms=" << cpuTime.count() << "\n";
+        bench << "parallel_ms=" << parTime.count() << "\n";
+        bench << "num_points=" << data.numPoints << "\n";
+        bench << "num_clusters=" << centroids.k << "\n";
+        bench << "iterations=" << iterPar << "\n";
+        bench.close();
+        std::cout << "Wrote benchmark numbers to output/benchmark.txt" << std::endl;
+    }
 
     return 0;
 }

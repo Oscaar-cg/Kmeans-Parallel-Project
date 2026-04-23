@@ -1,0 +1,48 @@
+TO RUN - Parallel K-Means Clustering
+
+
+MAIN (1,583 points)
+
+cd "C:\Users\edubu\Desktop\Parallel K-Means Clustering"
+
+1. Generate dataset:
+   python generate_dataset.py
+
+2. Compile:
+   g++ -std=c++17 -Wall -O3 -fopenmp main.cpp MockDataGenerator.cpp KMeansCPU.cpp kmeans_parallel.cpp CSVImporter.cpp CSVExporter.cpp -o engine
+
+3. Run engine (benchmark):
+   ./engine.exe
+
+4. Generate cluster map:
+   python main.py --input output/final_clustered_output.csv --output output/cluster_map.html
+
+5. Generate performance chart:
+   python plot_performance.py
+
+Output files (in output/):
+   - final_clustered_output.csv
+   - cluster_map.html
+   - performance_comparison.png
+
+______________________________________________________________________________________________
+
+PROOF (1,000,000 points)
+
+cd "C:\Users\edubu\Desktop\Parallel K-Means Clustering\bonus_1M_proof"
+
+1. Generate dataset:
+   python generate_1M_dataset.py
+
+2. Compile:
+   g++ -std=c++17 -Wall -O3 -fopenmp main_1M.cpp KMeansCPU.cpp kmeans_parallel_optimized.cpp CSVImporter.cpp CSVExporter.cpp MockDataGenerator.cpp -o engine_1M
+
+3. Run engine (benchmark):
+   ./engine_1M.exe
+
+4. Generate comparison chart:
+   python plot_comparison.py
+
+Output files (in bonus_1M_proof/output/):
+   - final_1M_output.csv
+   - scaling_comparison.png

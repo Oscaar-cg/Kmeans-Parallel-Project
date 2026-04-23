@@ -1,0 +1,3 @@
+Generated files will be written here when you run the 1M pipeline:
+  - final_1M_output.csv       (from engine_1M.exe)
+  - scaling_comparison.png    (from plot_comparison.py)

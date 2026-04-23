@@ -1,6 +1,8 @@
-# Compiled binary
+# Compiled binaries
 engine.exe
 engine
+bonus_1M_proof/engine_1M.exe
+bonus_1M_proof/engine_1M
 
 # Python virtual environment
 .venv/
@@ -10,11 +12,24 @@ engine
 
 # IDE config
 .idea/
+.vscode/
 
 # Python cache
 __pycache__/
 *.pyc
 
-# Old/temp output files
+# Generated datasets (recreated by generate_*.py)
+sample.csv
+bonus_1M_proof/sample_1M.csv
+
+# Generated engine outputs (all routed to output/ — keep the folder, ignore contents)
+output/*
+!output/.gitkeep
+bonus_1M_proof/output/*
+!bonus_1M_proof/output/.gitkeep
+
+# Legacy / deprecated output names
 mock_output.csv
 final_clusters_output.csv
+final_clustered_output.csv
+cluster_map.html

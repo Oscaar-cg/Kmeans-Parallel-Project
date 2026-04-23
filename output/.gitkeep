@@ -1,0 +1,5 @@
+Generated files will be written here when you run the pipeline:
+  - final_clustered_output.csv   (from engine.exe)
+  - cluster_map.html             (from main.py)
+  - performance_comparison.png   (from plot_performance.py)
+  - benchmark.txt                (from engine.exe — consumed by plot_performance.py)
